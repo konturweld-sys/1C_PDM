@@ -391,6 +391,8 @@
 			<CommonModule>ОбщегоНазначения</CommonModule>
 			<CommonModule>ОбщегоНазначенияКлиентСервер</CommonModule>
 			<CommonModule>ПДМ_РегламентныеЗаданияСервер</CommonModule>
+			<CommonModule>УБТ_ЗапускЗаданийИзРасширения</CommonModule>
+			<CommonModule>УБТ_МенюКлиент</CommonModule>
 			<ExchangePlan>aps_ОбменРИБ</ExchangePlan>
 			<ExchangePlan>ОбменERP</ExchangePlan>
 			<XDTOPackage>aps_СистемныеМоделиXDTO</XDTOPackage>
@@ -406,6 +408,8 @@
 			<ScheduledJob>aps_УдалениеНесвязанныхЭлементовИПараметров</ScheduledJob>
 			<ScheduledJob>ВыполнениеОбмена</ScheduledJob>
 			<ScheduledJob>ПДМ_ПриемСтатусовИзERP</ScheduledJob>
+			<ScheduledJob>УБТ_ВзаимодействиеСБотамиTelegram</ScheduledJob>
+			<ScheduledJob>УБТ_ИсполнениеСценариевTelegramБотов</ScheduledJob>
 			<Constant>aps_ТехСхемаИгнорироватьОшибки</Constant>
 			<Constant>aps_ТехСхемаКоэффициентПараллельностиСозданияСпецификаций</Constant>
 			<Constant>aps_ДатаПоследнейРассылки</Constant>

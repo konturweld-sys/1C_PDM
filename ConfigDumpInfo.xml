@@ -1362,6 +1362,10 @@
 		<Metadata name="CommonModule.ОбщегоНазначенияКлиентСервер.Module" id="5ff80ce2-cb25-4283-90fd-b107e12a588f.0" configVersion="f16a14255b1e8543bbd7b84f8fc2f02500000000"/>
 		<Metadata name="CommonModule.ПДМ_РегламентныеЗаданияСервер" id="ac96c7ae-d7e6-429e-9841-ba798904d9c8" configVersion="99fee3ceaa4d7641832daa7acfe7754c00000000"/>
 		<Metadata name="CommonModule.ПДМ_РегламентныеЗаданияСервер.Module" id="ac96c7ae-d7e6-429e-9841-ba798904d9c8.0" configVersion="ad53d845e11dc14dbe2eab5f7166ca8a00000000"/>
+		<Metadata name="CommonModule.УБТ_ЗапускЗаданийИзРасширения" id="8f239b01-963f-4fe7-b99f-b6e540619835" configVersion="64c48feab89008479c289b3ddbe1eb3700000000"/>
+		<Metadata name="CommonModule.УБТ_ЗапускЗаданийИзРасширения.Module" id="8f239b01-963f-4fe7-b99f-b6e540619835.0" configVersion="5ad655c834993f4ebb189b8e763072ff00000000"/>
+		<Metadata name="CommonModule.УБТ_МенюКлиент" id="d13171c8-56cb-4bf4-95e7-edd41d2269ca" configVersion="30f09b979bc6494a89527f9ba39afa6a00000000"/>
+		<Metadata name="CommonModule.УБТ_МенюКлиент.Module" id="d13171c8-56cb-4bf4-95e7-edd41d2269ca.0" configVersion="00384ee8f6b4be4ba1045d7776c3c1d000000000"/>
 		<Metadata name="CommonPicture.aps_Браузер" id="443d32da-eea8-43fd-8257-3a5efdac160c" configVersion="74a450faea1abc44842cf51998894c0700000000"/>
 		<Metadata name="CommonPicture.aps_Браузер.Picture" id="443d32da-eea8-43fd-8257-3a5efdac160c.0" configVersion="477a10ff21d81e4c8f6caab793e775de00000000"/>
 		<Metadata name="CommonPicture.aps_ВидыЭлементов" id="b9f3a908-dece-4e39-9dc0-5d18885a4e1b" configVersion="da661886dd64c347a801ab13e214346700000000"/>
@@ -1672,7 +1676,7 @@
 		<Metadata name="CommonTemplate.КомпонентаПечатиШтрихкодовWindows64.Template" id="3aa75bcc-69e0-44f6-ab72-c4d43f3a13b9.0" configVersion="79ae91731f986346b1193af6980c139800000000"/>
 		<Metadata name="CommonTemplate.КомпонентаСЛК" id="a7983fbd-01e7-436b-adcd-7e99385d94ba" configVersion="e9f1227e1b02c64898880690ce4d78e900000000"/>
 		<Metadata name="CommonTemplate.КомпонентаСЛК.Template" id="a7983fbd-01e7-436b-adcd-7e99385d94ba.0" configVersion="33d471136a216e4d904d43c7c23fdc3300000000"/>
-		<Metadata name="Configuration.УправлениеИнженернымиДанными3" id="02c13395-eddb-4748-8141-76c140bc1e45" configVersion="1722debaa25f654f84e2879c9f33de8600000000"/>
+		<Metadata name="Configuration.УправлениеИнженернымиДанными3" id="02c13395-eddb-4748-8141-76c140bc1e45" configVersion="9517c08d94f52e408477e039a32c7c2b00000000"/>
 		<Metadata name="Configuration.УправлениеИнженернымиДанными3.ClientApplicationInterface" id="e28bf340-1714-477f-bc2c-1d3660aac27d.b" configVersion="e2187b2c8d33ad4c8fd55e4c72491eeb00000000"/>
 		<Metadata name="Configuration.УправлениеИнженернымиДанными3.CommandInterface" id="e28bf340-1714-477f-bc2c-1d3660aac27d.a" configVersion="039105e0d5590649b764b96fa0957ac000000000"/>
 		<Metadata name="Configuration.УправлениеИнженернымиДанными3.ExternalConnectionModule" id="e28bf340-1714-477f-bc2c-1d3660aac27d.5" configVersion="0d944dec5544a947ac6f345bab0af3f000000000"/>
@@ -2800,8 +2804,8 @@
 		<Metadata name="InformationRegister.ОсновныеСпецификации.Help" id="88879b74-1593-4bda-add9-9e0a0e5cbef0.0" configVersion="53c5de0dc2aeda42bc1eb95e34a1a89000000000"/>
 		<Metadata name="InformationRegister.ОсновныеСпецификации.ManagerModule" id="88879b74-1593-4bda-add9-9e0a0e5cbef0.2" configVersion="c736cd7714ff0d42b192eb27af9fedbf00000000"/>
 		<Metadata name="InformationRegister.ОсновныеСпецификации.RecordSetModule" id="88879b74-1593-4bda-add9-9e0a0e5cbef0.1" configVersion="c6b82454feed5643af3b60a3cd48062f00000000"/>
-		<Metadata name="Interface.aps_ИнтерфейсАдминистратора" id="58387ea4-040e-473a-a6a5-87cb80c7c20f" configVersion="5201fd6faf358541be406dc1a49cb4ca00000000"/>
-		<Metadata name="Interface.aps_ИнтерфейсАдминистратора.Interface" id="58387ea4-040e-473a-a6a5-87cb80c7c20f.0" configVersion="2f027ea9bed39f49b0b0b4919e38a49100000000"/>
+		<Metadata name="Interface.aps_ИнтерфейсАдминистратора" id="58387ea4-040e-473a-a6a5-87cb80c7c20f" configVersion="05cc4aab7c744a49ab96bb35993c87b900000000"/>
+		<Metadata name="Interface.aps_ИнтерфейсАдминистратора.Interface" id="58387ea4-040e-473a-a6a5-87cb80c7c20f.0" configVersion="8f7ed9b70185324ca780f52d305d5f8c00000000"/>
 		<Metadata name="Interface.aps_ИнтерфейсАрхива" id="8a228be6-9a36-4a4b-b3e9-3f09f48a3526" configVersion="8ae5e2c424da2f4d850cbcf3886e6be500000000"/>
 		<Metadata name="Interface.aps_ИнтерфейсАрхива.Interface" id="8a228be6-9a36-4a4b-b3e9-3f09f48a3526.0" configVersion="da9e939a0fbf8444b7ef8b2e88d7142200000000"/>
 		<Metadata name="Interface.aps_ИнтерфейсКонструктора" id="e3d3f187-9b6d-48a4-8db0-dbb5dce96423" configVersion="5bae342701c69f4d805a811f5ca4630300000000"/>
@@ -2873,6 +2877,10 @@
 		<Metadata name="ScheduledJob.ВыполнениеОбмена" id="fdbc5861-0f0d-4220-88df-031d7a23835b" configVersion="542a2b88c2682345a67d9b240380774a00000000"/>
 		<Metadata name="ScheduledJob.ПДМ_ПриемСтатусовИзERP" id="db6ef5a9-b911-4986-ad78-9f5e9297640d" configVersion="61bb1a81b78eba4bbcfe68e306954a0300000000"/>
 		<Metadata name="ScheduledJob.ПДМ_ПриемСтатусовИзERP.Schedule" id="db6ef5a9-b911-4986-ad78-9f5e9297640d.0" configVersion="b375ffb76c0e6349bbeccd18bfc7c4b700000000"/>
+		<Metadata name="ScheduledJob.УБТ_ВзаимодействиеСБотамиTelegram" id="8835ba1c-7b8b-4168-a8d7-8e7f5e11d348" configVersion="632b76450243ff4eb9d68755c228ab5600000000"/>
+		<Metadata name="ScheduledJob.УБТ_ВзаимодействиеСБотамиTelegram.Schedule" id="8835ba1c-7b8b-4168-a8d7-8e7f5e11d348.0" configVersion="78f3b126ccaf5e429019acf2a6b1544a00000000"/>
+		<Metadata name="ScheduledJob.УБТ_ИсполнениеСценариевTelegramБотов" id="be004317-c05f-4b76-ba88-a964554d4b74" configVersion="b2a866172db22d48b8f05ee9a7b0844e00000000"/>
+		<Metadata name="ScheduledJob.УБТ_ИсполнениеСценариевTelegramБотов.Schedule" id="be004317-c05f-4b76-ba88-a964554d4b74.0" configVersion="353328794a68a44c9e7a1743eaabb5a200000000"/>
 		<Metadata name="SessionParameter.aps_БуферКопирования" id="292f3f5e-6e7a-46a6-905e-0c0d5517ff72" configVersion="e8841722e8280c42a7570c58fee3695c00000000"/>
 		<Metadata name="SessionParameter.aps_ИмяПродукта" id="6273a0c5-c555-45f4-922b-24a29ce50032" configVersion="560859d858d3294ea6a0f79c80f0f44b00000000"/>
 		<Metadata name="SessionParameter.aps_КэшСобытий" id="0a557fa5-809b-41e6-b574-6c75100e5f97" configVersion="024161f5d7c60942a4affa99a2d222b700000000"/>
@@ -2883,7 +2891,7 @@
 		<Metadata name="SessionParameter.ТекущийПользователь" id="5e902067-9ea9-4fd2-a4fe-1dcee62c71c0" configVersion="82f9c848970fc64fa2da9dd98a17265d00000000"/>
 		<Metadata name="StyleItem.ПоясняющийТекст" id="ad87bd29-0ad1-4da4-ac62-38e714e0cb9f" configVersion="db449f1aa7b68f4db961669848269f2300000000"/>
 		<Metadata name="Subsystem.ИнженерныеДанные" id="d620cf88-2713-4253-b73e-e9a8642f6c47" configVersion="fb0c75446c0514448fb98e99ead35a0d00000000"/>
-		<Metadata name="Subsystem.ИнженерныеДанные.Subsystem.Администрирование" id="db4925d5-9908-4e6a-bd21-c78b307fcbcb" configVersion="3cdd1e46c90914478251601bc3c8dc4000000000"/>
+		<Metadata name="Subsystem.ИнженерныеДанные.Subsystem.Администрирование" id="db4925d5-9908-4e6a-bd21-c78b307fcbcb" configVersion="afa4314b4150f14582a945a40dcc4ffc00000000"/>
 		<Metadata name="Subsystem.ИнженерныеДанные.Subsystem.АрхивДокументации" id="46c26d0f-1c13-48c5-9486-a738e2f55a67" configVersion="b224adc9b3e50446a2c79a578c6d54d900000000"/>
 		<Metadata name="Subsystem.ИнженерныеДанные.Subsystem.АрхивДокументации.Help" id="46c26d0f-1c13-48c5-9486-a738e2f55a67.0" configVersion="df4d50afd43ec444a36b4c78be9d4ce900000000"/>
 		<Metadata name="Subsystem.ИнженерныеДанные.Subsystem.Безопасность" id="11bf9799-2352-4897-9206-37a069e5b90b" configVersion="a7a164f89c25984c87c8193f9c5849f000000000"/>
