@@ -634,6 +634,11 @@
 			<Task>aps_ИзменениеСостоянияЭлементов</Task>
 			<Task>aps_Поручение</Task>
 			<Task>aps_Уведомление</Task>
+		<CommonModule>ПДМ_RabbitMQТранспорт</CommonModule>
+			<CommonModule>ПДМ_RabbitMQInbox</CommonModule>
+			<CommonModule>ПДМ_RabbitMQConsumer</CommonModule>
+			<InformationRegister>ПДМ_СвязиEOR</InformationRegister>
+			<InformationRegister>ПДМ_ВходящиеСобытияEOR</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
