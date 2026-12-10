@@ -47,7 +47,7 @@ Assert-True ($consumer.Contains('"eor_to_pdm_events"')) "Consumer queue is incor
 $processIndex = $consumer.IndexOf("ПДМ_RabbitMQInbox.ОбработатьСобытиеRabbitMQ")
 $ackIndex = $consumer.IndexOf("ПДМ_RabbitMQТранспорт.ПодтвердитьСообщение")
 Assert-True ($processIndex -ge 0 -and $ackIndex -gt $processIndex) "ACK must follow Inbox processing"
-Assert-True ($inbox.Contains('"EntityRegistrationConfirmed"')) "Inbox event type check is missing"
+Assert-True ($inbox.Contains('"EntityRegistrationConfirmed"') -and $inbox.Contains("PayloadEntityVersion <> EntityVersion")) "Inbox event type/version check is missing"
 Assert-True ($inbox.Contains("ПДМ_СвязиEOR.СоздатьМенеджерЗаписи")) "Corporate identity mapping write is missing"
 Assert-True ($inbox.Contains("ПДМ_ВходящиеСобытияEOR.СоздатьМенеджерЗаписи")) "Inbox persistence is missing"
 Assert-True ($inbox.Contains("НачатьТранзакцию()") -and $inbox.Contains("ЗафиксироватьТранзакцию()")) "Transactional persistence is missing"

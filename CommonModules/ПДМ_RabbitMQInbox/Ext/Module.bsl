@@ -27,6 +27,7 @@
         EntityType = "";
         EventType = "";
         SchemaVersion = "";
+        EntityVersion = 0;
         CreatedAtUtc = "";
         EventTimestampUtc = "";
         CorrelationId = "";
@@ -41,6 +42,7 @@
             Или Не Envelope.Свойство("EntityType", EntityType)
             Или Не Envelope.Свойство("EventType", EventType)
             Или Не Envelope.Свойство("SchemaVersion", SchemaVersion)
+            Или Не Envelope.Свойство("EntityVersion", EntityVersion)
             Или Не Envelope.Свойство("CreatedAtUtc", CreatedAtUtc)
             Или Не Envelope.Свойство("EventTimestampUtc", EventTimestampUtc)
             Или Не Envelope.Свойство("CorrelationId", CorrelationId)
@@ -60,6 +62,8 @@
             Или ПустаяСтрока(EventTimestampUtc)
             Или ТипЗнч(CorrelationId) <> Тип("Строка")
             Или ПустаяСтрока(CorrelationId)
+            Или ТипЗнч(EntityVersion) <> Тип("Число")
+            Или EntityVersion <> 1
             Или ТипЗнч(CausationId) <> Тип("Строка")
             Или ПустаяСтрока(CausationId)
             Или ТипЗнч(EntityVersion) <> Тип("Число")
@@ -79,11 +83,13 @@
         PDMSystemInstance = "";
         PayloadSourceObjectId = "";
         PayloadEntityType = "";
+        PayloadEntityVersion = 0;
 
         Если Не Payload.Свойство("RequestMessageId", RequestMessageId)
             Или Не Payload.Свойство("SourceSystemInstance", PDMSystemInstance)
             Или Не Payload.Свойство("SourceObjectId", PayloadSourceObjectId)
-            Или Не Payload.Свойство("EntityType", PayloadEntityType) Тогда
+            Или Не Payload.Свойство("EntityType", PayloadEntityType)
+            Или Не Payload.Свойство("EntityVersion", PayloadEntityVersion) Тогда
             ВызватьИсключение "CONFIRMATION_PAYLOAD_REQUIRED_FIELD_MISSING";
         КонецЕсли;
 
@@ -92,6 +98,8 @@
             Или PDMSystemInstance <> Настройки.SourceSystemInstance
             Или PayloadSourceObjectId <> SourceObjectId
             Или PayloadEntityType <> EntityType
+            Или ТипЗнч(PayloadEntityVersion) <> Тип("Число")
+            Или PayloadEntityVersion <> EntityVersion
             Или CausationId <> RequestMessageId Тогда
             ВызватьИсключение "CONFIRMATION_PAYLOAD_MISMATCH";
         КонецЕсли;
