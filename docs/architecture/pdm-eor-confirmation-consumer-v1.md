@@ -31,7 +31,7 @@ The mapping and Inbox row are written in one database transaction. Broker ACK is
 
 The transport reads the protected file:
 
-`C:\\1C\\PDM\\RabbitMQ.json`
+`C:\1C\PDM\RabbitMQ.json`
 
 Required JSON properties:
 
@@ -45,7 +45,7 @@ Required JSON properties:
 
 The PinkRabbitMQ component is loaded from:
 
-`C:\\1C\\ExternalComponents\\PinkRabbitMQ\\PinkRabbitMQ64.dll`
+`C:\1C\ExternalComponents\PinkRabbitMQ\PinkRabbitMQ64.dll`
 
 Credentials are not stored in the repository. The adapter uses manual acknowledgement and does not declare, delete, or modify exchanges, queues, or bindings.
 

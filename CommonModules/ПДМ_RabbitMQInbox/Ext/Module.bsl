@@ -4,7 +4,7 @@
 // Исходный JSON сохраняется целиком: повтор MessageId с изменённым содержимым
 // не принимается как идемпотентный повтор.
 
-Функция ОбработатьСобытиеRabbitMQ(Знач ТелоСообщенияJSON, Знач Настройки) Экспорт
+Функция ОбработатьСобытиеRabbitMQ(Знач ТелоСообщенияJSON, Знач Настройки, Знач ИдентификаторБрокера = "") Экспорт
 
     Результат = Новый Структура("Успех,КодОшибки,Повтор", Ложь, "", Ложь);
     ТранзакцияНачата = Ложь;
@@ -27,6 +27,11 @@
         EntityType = "";
         EventType = "";
         SchemaVersion = "";
+        CreatedAtUtc = "";
+        EventTimestampUtc = "";
+        CorrelationId = "";
+        CausationId = "";
+        EntityVersion = 0;
         Payload = Неопределено;
 
         Если Не Envelope.Свойство("MessageId", MessageId)
@@ -36,6 +41,11 @@
             Или Не Envelope.Свойство("EntityType", EntityType)
             Или Не Envelope.Свойство("EventType", EventType)
             Или Не Envelope.Свойство("SchemaVersion", SchemaVersion)
+            Или Не Envelope.Свойство("CreatedAtUtc", CreatedAtUtc)
+            Или Не Envelope.Свойство("EventTimestampUtc", EventTimestampUtc)
+            Или Не Envelope.Свойство("CorrelationId", CorrelationId)
+            Или Не Envelope.Свойство("CausationId", CausationId)
+            Или Не Envelope.Свойство("EntityVersion", EntityVersion)
             Или Не Envelope.Свойство("Payload", Payload) Тогда
             ВызватьИсключение "ENVELOPE_REQUIRED_FIELD_MISSING";
         КонецЕсли;
@@ -43,7 +53,17 @@
         Если EventType <> "EntityRegistrationConfirmed"
             Или SchemaVersion <> "1.0"
             Или EntityType <> "Nomenclature"
-            Или EORSystemInstance <> Настройки.EORSystemInstance Тогда
+            Или EORSystemInstance <> Настройки.EORSystemInstance
+            Или ТипЗнч(CreatedAtUtc) <> Тип("Строка")
+            Или ПустаяСтрока(CreatedAtUtc)
+            Или ТипЗнч(EventTimestampUtc) <> Тип("Строка")
+            Или ПустаяСтрока(EventTimestampUtc)
+            Или ТипЗнч(CorrelationId) <> Тип("Строка")
+            Или ПустаяСтрока(CorrelationId)
+            Или ТипЗнч(CausationId) <> Тип("Строка")
+            Или ПустаяСтрока(CausationId)
+            Или ТипЗнч(EntityVersion) <> Тип("Число")
+            Или EntityVersion < 1 Тогда
             ВызватьИсключение "UNSUPPORTED_EVENT_OR_SOURCE";
         КонецЕсли;
 
@@ -68,9 +88,11 @@
         КонецЕсли;
 
         Если Не ЭтоGUID(RequestMessageId)
+            Или (Не ПустаяСтрока(ИдентификаторБрокера) И ИдентификаторБрокера <> MessageId)
             Или PDMSystemInstance <> Настройки.SourceSystemInstance
             Или PayloadSourceObjectId <> SourceObjectId
-            Или PayloadEntityType <> EntityType Тогда
+            Или PayloadEntityType <> EntityType
+            Или CausationId <> RequestMessageId Тогда
             ВызватьИсключение "CONFIRMATION_PAYLOAD_MISMATCH";
         КонецЕсли;
 
