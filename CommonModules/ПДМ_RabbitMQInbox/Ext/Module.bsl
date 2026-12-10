@@ -213,6 +213,16 @@
         ЗаписьInbox.ДатаОбработкиUTC = ТекущаяУниверсальнаяДата();
         ЗаписьInbox.Записать();
 
+        // ERP snapshot is queued only after EOR returned EntityId.
+        // Mapping, Inbox receipt and ERP Outbox row commit atomically.
+        ПДМ_RabbitMQOutbox.ОбработатьПодтверждениеРегистрацииВТранзакции(
+            EntityId,
+            SourceObjectId,
+            RequestMessageId,
+            Настройки,
+            CorrelationId
+        );
+
         ЗафиксироватьТранзакцию();
         ТранзакцияНачата = Ложь;
 

@@ -7,8 +7,11 @@ on:
     paths:
       - 'Configuration.xml'
       - 'CommonModules/ПДМ_RabbitMQ*/**'
+      - 'CommonModules/ПДМ_RabbitMQ*.xml'
+      - 'EventSubscriptions/ПДМ_RabbitMQ*.xml'
       - 'InformationRegisters/ПДМ_*EOR.xml'
       - 'docs/architecture/pdm-eor-confirmation-consumer-v1.md'
+      - 'docs/architecture/pdm-outbox-dispatcher-v1.md'
       - 'tools/Validate-PDMEORRabbitMQPackage.ps1'
       - '.github/workflows/pdm-eor-static.yml'
 

@@ -14,6 +14,7 @@ $required = @(
     "InformationRegisters/ПДМ_СвязиEOR.xml",
     "InformationRegisters/ПДМ_ВходящиеСобытияEOR.xml",
     "InformationRegisters/ПДМ_ИсходящиеСообщенияEOR.xml",
+    "EventSubscriptions/ПДМ_RabbitMQПриЗаписиЭлементов.xml",
     "CommonModules/ПДМ_RabbitMQТранспорт.xml",
     "CommonModules/ПДМ_RabbitMQТранспорт/Ext/Module.bsl",
     "CommonModules/ПДМ_RabbitMQInbox.xml",
@@ -46,6 +47,8 @@ $consumer = Get-Content -LiteralPath (Join-Path $RepoRoot "CommonModules/ПДМ_
 $inbox = Get-Content -LiteralPath (Join-Path $RepoRoot "CommonModules/ПДМ_RabbitMQInbox/Ext/Module.bsl") -Raw -Encoding UTF8
 $transport = Get-Content -LiteralPath (Join-Path $RepoRoot "CommonModules/ПДМ_RabbitMQТранспорт/Ext/Module.bsl") -Raw -Encoding UTF8
 $outbox = Get-Content -LiteralPath (Join-Path $RepoRoot "CommonModules/ПДМ_RabbitMQOutbox/Ext/Module.bsl") -Raw -Encoding UTF8
+$inbox = Get-Content -LiteralPath (Join-Path $RepoRoot "CommonModules/ПДМ_RabbitMQInbox/Ext/Module.bsl") -Raw -Encoding UTF8
+$eventSubscription = Get-Content -LiteralPath (Join-Path $RepoRoot "EventSubscriptions/ПДМ_RabbitMQПриЗаписиЭлементов.xml") -Raw -Encoding UTF8
 
 Assert-True ($consumer.Contains('"eor_to_pdm_events"')) "Consumer queue is incorrect"
 $processIndex = $consumer.IndexOf("ПДМ_RabbitMQInbox.ОбработатьСобытиеRabbitMQ")
@@ -62,5 +65,8 @@ Assert-True ($outbox.Contains("ТранзакцияАктивна()") -and $outb
 Assert-True ($outbox.Contains("ВладелецАренды") -and $outbox.Contains("ИдентификаторОбработчика") -and $outbox.Contains("Fencing")) "Outbox dispatcher uses lease fencing"
 Assert-True ($outbox.Contains("pdm_to_eor_events") -and $outbox.Contains("pdm_to_erp_events")) "Outbox supports only the approved PDM routes"
 Assert-True ($outbox.Contains("ОпубликоватьПодтвержденно") -and $outbox.Contains("MessageId")) "Outbox publishes with stable MessageId"
+Assert-True ($outbox.Contains("ПриЗаписиЭлементаPDM") -and $outbox.Contains("RegisterEntityRequested")) "PDM source write event creates the initial registration request"
+Assert-True ($outbox.Contains("NomenclatureSnapshotPublished") -and $outbox.Contains("ОбработатьПодтверждениеРегистрацииВТранзакции")) "ERP snapshot is queued only after EOR confirmation"
+Assert-True ($inbox.Contains("ОбработатьПодтверждениеРегистрацииВТранзакции")) "PDM Inbox writes the ERP Outbox event in the confirmation transaction"
 
 Write-Host "PDM EOR RabbitMQ package: static checks passed."

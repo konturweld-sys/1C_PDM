@@ -400,6 +400,7 @@
 			<EventSubscription>aps_ПередЗаписьюСправочниковЭлементов</EventSubscription>
 			<EventSubscription>aps_ПередЗаписьюСправочниковСвязей</EventSubscription>
 			<EventSubscription>aps_ПриЗаписиСправочниковЭлементов</EventSubscription>
+			<EventSubscription>ПДМ_RabbitMQПриЗаписиЭлементов</EventSubscription>
 			<EventSubscription>aps_ПриЗаписиСправочниковСвязей</EventSubscription>
 			<ScheduledJob>aps_ВыполнениеПоручений</ScheduledJob>
 			<ScheduledJob>aps_ОбновлениеДанныхИнформационнойБазы</ScheduledJob>
