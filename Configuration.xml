@@ -400,7 +400,6 @@
 			<EventSubscription>aps_ПередЗаписьюСправочниковЭлементов</EventSubscription>
 			<EventSubscription>aps_ПередЗаписьюСправочниковСвязей</EventSubscription>
 			<EventSubscription>aps_ПриЗаписиСправочниковЭлементов</EventSubscription>
-			<EventSubscription>ПДМ_RabbitMQПриЗаписиЭлементов</EventSubscription>
 			<EventSubscription>aps_ПриЗаписиСправочниковСвязей</EventSubscription>
 			<ScheduledJob>aps_ВыполнениеПоручений</ScheduledJob>
 			<ScheduledJob>aps_ОбновлениеДанныхИнформационнойБазы</ScheduledJob>
@@ -635,13 +634,6 @@
 			<Task>aps_ИзменениеСостоянияЭлементов</Task>
 			<Task>aps_Поручение</Task>
 			<Task>aps_Уведомление</Task>
-		<CommonModule>ПДМ_RabbitMQТранспорт</CommonModule>
-			<CommonModule>ПДМ_RabbitMQInbox</CommonModule>
-			<CommonModule>ПДМ_RabbitMQConsumer</CommonModule>
-			<CommonModule>ПДМ_RabbitMQOutbox</CommonModule>
-			<InformationRegister>ПДМ_СвязиEOR</InformationRegister>
-			<InformationRegister>ПДМ_ВходящиеСобытияEOR</InformationRegister>
-			<InformationRegister>ПДМ_ИсходящиеСообщенияEOR</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
