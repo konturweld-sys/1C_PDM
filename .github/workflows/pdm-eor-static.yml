@@ -1,0 +1,27 @@
+name: PDM EOR RabbitMQ static validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Configuration.xml'
+      - 'CommonModules/ПДМ_RabbitMQ*/**'
+      - 'InformationRegisters/ПДМ_*EOR.xml'
+      - 'docs/architecture/pdm-eor-confirmation-consumer-v1.md'
+      - 'tools/Validate-PDMEORRabbitMQPackage.ps1'
+      - '.github/workflows/pdm-eor-static.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate PDM EOR RabbitMQ metadata and source contracts
+        shell: pwsh
+        run: ./tools/Validate-PDMEORRabbitMQPackage.ps1
