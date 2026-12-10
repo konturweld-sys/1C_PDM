@@ -637,8 +637,10 @@
 		<CommonModule>ПДМ_RabbitMQТранспорт</CommonModule>
 			<CommonModule>ПДМ_RabbitMQInbox</CommonModule>
 			<CommonModule>ПДМ_RabbitMQConsumer</CommonModule>
+			<CommonModule>ПДМ_RabbitMQOutbox</CommonModule>
 			<InformationRegister>ПДМ_СвязиEOR</InformationRegister>
 			<InformationRegister>ПДМ_ВходящиеСобытияEOR</InformationRegister>
+			<InformationRegister>ПДМ_ИсходящиеСообщенияEOR</InformationRegister>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>

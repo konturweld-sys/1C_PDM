@@ -139,3 +139,51 @@
 КонецПроцедуры
 
 #КонецОбласти
+Функция ОпубликоватьПодтвержденно(
+    Знач Брокер, Знач Exchange, Знач RoutingKey, Знач EnvelopeJson,
+    Знач MessageId, Знач CorrelationId = "") Экспорт
+
+    Если Не ЗначениеЗаполнено(Брокер) Или ПустаяСтрока(RoutingKey)
+        Или ПустаяСтрока(EnvelopeJson) Или ПустаяСтрока(MessageId) Тогда
+        ВызватьИсключение "Для PDM Outbox обязательны брокер, routing key, envelope и MessageId.";
+    КонецЕсли;
+
+    Брокер.MessageId = MessageId;
+    Если Не ПустаяСтрока(CorrelationId) Тогда Брокер.CorrelationId = CorrelationId; КонецЕсли;
+
+    РезультатJSON = Брокер.BasicPublishConfirmed(
+        Exchange, RoutingKey, EnvelopeJson, 0, Истина, "{}", Истина
+    );
+    Если ПустаяСтрока(РезультатJSON) Тогда
+        ВызватьИсключение "PinkRabbitMQ вернула пустой Publisher Confirm.";
+    КонецЕсли;
+
+    Попытка
+        ЧтениеJSON = Новый ЧтениеJSON;
+        ЧтениеJSON.УстановитьСтроку(РезультатJSON);
+        Результат = ПрочитатьJSON(ЧтениеJSON);
+        ЧтениеJSON.Закрыть();
+    Исключение
+        ВызватьИсключение "Некорректный JSON Publisher Confirm: " + РезультатJSON;
+    КонецПопытки;
+
+    Если ТипЗнч(Результат) <> Тип("Структура") Тогда
+        ВызватьИсключение "Publisher Confirm не является JSON-объектом.";
+    КонецЕсли;
+
+    Статус = "";
+    PublisherConfirmed = Ложь;
+    Routed = Ложь;
+    OutcomeCertain = Ложь;
+    Если Не Результат.Свойство("status", Статус)
+        Или Не Результат.Свойство("publisherConfirmed", PublisherConfirmed)
+        Или Не Результат.Свойство("routed", Routed)
+        Или Не Результат.Свойство("outcomeCertain", OutcomeCertain) Тогда
+        ВызватьИсключение "Publisher Confirm не содержит обязательные поля.";
+    КонецЕсли;
+
+    Если Статус <> "confirmed" Или Не PublisherConfirmed Или Не Routed Или Не OutcomeCertain Тогда
+        ВызватьИсключение "Публикация PDM не подтверждена: " + РезультатJSON;
+    КонецЕсли;
+    Возврат Результат;
+КонецФункции
