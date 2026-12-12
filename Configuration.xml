@@ -408,6 +408,8 @@
 			<ScheduledJob>aps_УдалениеНесвязанныхЭлементовИПараметров</ScheduledJob>
 			<ScheduledJob>ВыполнениеОбмена</ScheduledJob>
 			<ScheduledJob>ПДМ_ПриемСтатусовИзERP</ScheduledJob>
+			<ScheduledJob>ПДМ_OutboxDispatcher</ScheduledJob>
+			<ScheduledJob>ПДМ_EORConsumer</ScheduledJob>
 			<ScheduledJob>УБТ_ВзаимодействиеСБотамиTelegram</ScheduledJob>
 			<ScheduledJob>УБТ_ИсполнениеСценариевTelegramБотов</ScheduledJob>
 			<Constant>aps_ТехСхемаИгнорироватьОшибки</Constant>
