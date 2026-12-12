@@ -2876,6 +2876,10 @@
 		<Metadata name="ScheduledJob.aps_УдалениеНесвязанныхЭлементовИПараметров.Schedule" id="7acdb4c8-250a-47da-bd9e-c03f32dff0d4.0" configVersion="092062e67747d046a8fd62a364ae6d1900000000"/>
 		<Metadata name="ScheduledJob.ВыполнениеОбмена" id="fdbc5861-0f0d-4220-88df-031d7a23835b" configVersion="542a2b88c2682345a67d9b240380774a00000000"/>
 		<Metadata name="ScheduledJob.ПДМ_ПриемСтатусовИзERP" id="db6ef5a9-b911-4986-ad78-9f5e9297640d" configVersion="61bb1a81b78eba4bbcfe68e306954a0300000000"/>
+		<Metadata name="ScheduledJob.ПДМ_OutboxDispatcher" id="a6f45d21-7b39-4d81-9a20-6c8e3f2b1d50" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="ScheduledJob.ПДМ_OutboxDispatcher.Schedule" id="a6f45d21-7b39-4d81-9a20-6c8e3f2b1d50.0" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="ScheduledJob.ПДМ_EORConsumer" id="b7e56e32-8c40-4e92-ab31-7d9f4a3c2e61" configVersion="0000000000000000000000000000000000000000"/>
+		<Metadata name="ScheduledJob.ПДМ_EORConsumer.Schedule" id="b7e56e32-8c40-4e92-ab31-7d9f4a3c2e61.0" configVersion="0000000000000000000000000000000000000000"/>
 		<Metadata name="ScheduledJob.ПДМ_ПриемСтатусовИзERP.Schedule" id="db6ef5a9-b911-4986-ad78-9f5e9297640d.0" configVersion="b375ffb76c0e6349bbeccd18bfc7c4b700000000"/>
 		<Metadata name="ScheduledJob.УБТ_ВзаимодействиеСБотамиTelegram" id="8835ba1c-7b8b-4168-a8d7-8e7f5e11d348" configVersion="632b76450243ff4eb9d68755c228ab5600000000"/>
 		<Metadata name="ScheduledJob.УБТ_ВзаимодействиеСБотамиTelegram.Schedule" id="8835ba1c-7b8b-4168-a8d7-8e7f5e11d348.0" configVersion="78f3b126ccaf5e429019acf2a6b1544a00000000"/>
